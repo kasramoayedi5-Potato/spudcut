@@ -7,8 +7,8 @@
 ادیتور ویدیوی رایگان و سبک، تو مرورگر، برای یوتیوبر آماتور. بدون حساب کاربری، بدون واترمارک. ویدیوهات جایی آپلود نمی‌شن و همه‌چی رو دستگاه خودته.
 
 ## روی چی کار می‌کنه
-- **لپ‌تاپ و اندروید:** با Chrome یا Edge تازه.
-- **آیفون:** iOS 16.4 به بالا. فعلاً **آزمایشی** (رو آیفون قدیمی واقعی تست نشده).
+- **لپ‌تاپ و اندروید:** فقط با **Chrome** تازه. شاید رو مرورگرهای دیگه کار نکنه.
+- **آیفون:** iOS 16.4 به بالا. فعلاً **آزمایشی**: رو 11 Pro Max و 13 Pro Max کار کرد (بدون تمام‌صفحه). رو 7 Plus (iOS 15.8) خروجی نگرفت. آیفون 8 Plus که هدفمونه هنوز تست نشده.
 - گوشی رو افقی بگیر.
 
 ## اجرا
@@ -73,9 +73,13 @@ mediabunny و aac-encoder (MPL-2.0) · FAAD2 (GPL-2.0) · mpg123-decoder (MIT, L
 - حرکت (0.2.7): کی‌فریم، حالت‌های آماده، چرخش، برعکس، کشیدگی و پس‌زمینه‌ی رنگی.
 - (0.3.5) لنگر افقی/عمودی (مرکز چرخش و زوم) و «خم مسیر» (حرکت کمانی بین کی‌فریم‌ها).
 
+## سازنده‌ها
+- **Kasra**: ایده، تصمیم‌ها، تست و سکته کردن.
+- **Claude** (هوش مصنوعی Anthropic): نوشتن کد.
+
 ## Official SpudCut / نسخه‌ی رسمی
-- Official app: (link coming soon)
-- Official code: (link coming soon)
+- Official app: https://kasramoayedi5-potato.github.io/spudcut/
+- Official code: https://github.com/kasramoayedi5-Potato/spudcut
 - Donate, ONLY these addresses:
   - Ethereum / BNB Smart Chain (and Arbitrum, Base, Optimism): `0x21f8bc609F7d26dC76E91b058e92eeC68558fdA3`
   - Solana: `HNjJ5pc9KmgxghmaTq4LQJ1pzUYuTADhweTbWyhBmVfn`

@@ -1,5 +1,7 @@
 // رابط انگلیسی، مرحله‌ی ۳: تور، پیام‌های خطا و اسم گزینه‌ها
-export const STAGE3 = `❗ این دستگاه یا مرورگر نمی‌تونه ویدیو خروجی بگیره. با کروم (روی آیفون iOS تازه) یا یه دستگاه دیگه امتحان کن.|❗ This device or browser can't export video. Try Chrome (a recent iOS on iPhone) or another device.
+export const STAGE3 = `رد کردن|Skip
+قبلی|Back
+❗ این دستگاه یا مرورگر نمی‌تونه ویدیو خروجی بگیره. با کروم (روی آیفون iOS تازه) یا یه دستگاه دیگه امتحان کن.|❗ This device or browser can't export video. Try Chrome (a recent iOS on iPhone) or another device.
 آیفون از این دکمه تمام‌صفحه نمی‌شه. تو سافاری: دکمه‌ی اشتراک ← «Add to Home Screen»، بعد از آیکن SpudCut بازش کن.|iPhone can't go full screen from this button. In Safari: Share → “Add to Home Screen”, then open SpudCut from its icon.
 کل کار تو یه نگاه|The whole job at a glance
 وارد کردن ← برش ← متن ← اکسپورت.|Import → cut → text → export.

@@ -1,6 +1,6 @@
 ![SpudCut](img/banner.png)
 
-# SpudCut (beta)
+# SpudCut  (beta)
 
 **For the potato people** 🥔
 

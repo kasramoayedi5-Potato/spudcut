@@ -1,0 +1,2 @@
+@ffmpeg/ffmpeg 0.12.15 (classes.js, worker.js, ...): MIT - https://github.com/ffmpegwasm/ffmpeg.wasm
+@ffmpeg/core 0.12.10 (ffmpeg-core.js/.wasm): GPL-2.0-or-later (includes x264) - source: https://github.com/ffmpegwasm/ffmpeg.wasm

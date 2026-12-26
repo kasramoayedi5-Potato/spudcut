@@ -1,0 +1,25 @@
+/* فونت‌ها: فقط حروف و رقم فارسی؛ انگلیسی و زمان‌ها با فونت سیستم می‌مونن */
+@font-face { font-family: "SC Body"; src: url("../fonts/vazirmatn.ttf"); font-weight: 100 900; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF, U+00AB, U+00BB; }
+@font-face { font-family: "SC Read"; src: url("../fonts/vazirmatn.ttf"); font-weight: 100 900; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF, U+00AB, U+00BB; }
+@font-face { font-family: "SC Head"; src: url("../fonts/vazirmatn.ttf"); font-weight: 100 900; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF, U+00AB, U+00BB; }
+
+/* متن رابط: نازنین · توضیح و متن بلند: لوتوس · سربرگ‌ها: تیتر */
+body { font-family: "SC Body", system-ui, "Segoe UI", Tahoma, sans-serif; }
+.hint, .tour-card p, textarea { font-family: "SC Read", system-ui, Tahoma, sans-serif; }
+h1, h2, h3, #rotateHint { font-family: "SC Head", system-ui, Tahoma, sans-serif; }
+
+/* نسخه‌ی انگلیسی (<html lang="en">): رابط Inter · توضیح Tinos · سربرگ STIX */
+@font-face { font-family: "SC EN Body"; src: url("../fonts/inter.otf"); font-weight: 100 500; font-display: swap; unicode-range: U+0020-007E, U+00A0-00AA, U+00AC-00BA, U+00BC-024F, U+2010-2027, U+2030-205E, U+20AC, U+2122, U+2190-2193, U+2212; }
+@font-face { font-family: "SC EN Body"; src: url("../fonts/inter-semibold.otf"); font-weight: 600; font-display: swap; unicode-range: U+0020-007E, U+00A0-00AA, U+00AC-00BA, U+00BC-024F, U+2010-2027, U+2030-205E, U+20AC, U+2122, U+2190-2193, U+2212; }
+@font-face { font-family: "SC EN Body"; src: url("../fonts/inter-bold.otf"); font-weight: 700 900; font-display: swap; unicode-range: U+0020-007E, U+00A0-00AA, U+00AC-00BA, U+00BC-024F, U+2010-2027, U+2030-205E, U+20AC, U+2122, U+2190-2193, U+2212; }
+@font-face { font-family: "SC EN Read"; src: url("../fonts/tinos.ttf"); font-weight: 100 500; font-display: swap; unicode-range: U+0020-007E, U+00A0-00AA, U+00AC-00BA, U+00BC-024F, U+2010-2027, U+2030-205E, U+20AC, U+2122, U+2190-2193, U+2212; }
+@font-face { font-family: "SC EN Read"; src: url("../fonts/tinos-bold.ttf"); font-weight: 600 900; font-display: swap; unicode-range: U+0020-007E, U+00A0-00AA, U+00AC-00BA, U+00BC-024F, U+2010-2027, U+2030-205E, U+20AC, U+2122, U+2190-2193, U+2212; }
+@font-face { font-family: "SC EN Head"; src: url("../fonts/stix.ttf"); font-weight: 400 700; font-display: swap; unicode-range: U+0020-007E, U+00A0-00AA, U+00AC-00BA, U+00BC-024F, U+2010-2027, U+2030-205E, U+20AC, U+2122, U+2190-2193, U+2212; }
+:root:lang(en) body { font-family: "SC EN Body", "SC Body", system-ui, "Segoe UI", sans-serif; }
+:root:lang(en) :is(.hint, .tour-card p, textarea) { font-family: "SC EN Read", "SC Read", system-ui, serif; }
+:root:lang(en) :is(h1, h2, h3, #rotateHint) { font-family: "SC EN Head", "SC Head", system-ui, serif; }
+
+/* متن روی ویدیو: حروف لاتین (تو هر دو زبان) */
+@font-face { font-family: "SC Cap"; src: url("../fonts/inter-semibold.otf"); font-weight: 100 600; font-display: swap; unicode-range: U+0020-007E, U+00A0-00AA, U+00AC-00BA, U+00BC-024F, U+2010-2027, U+2030-205E, U+20AC, U+2122, U+2190-2193, U+2212; }
+@font-face { font-family: "SC Cap"; src: url("../fonts/inter-bold.otf"); font-weight: 700 900; font-display: swap; unicode-range: U+0020-007E, U+00A0-00AA, U+00AC-00BA, U+00BC-024F, U+2010-2027, U+2030-205E, U+20AC, U+2122, U+2190-2193, U+2212; }
+@font-face { font-family: "SC Title"; src: url("../fonts/stix.ttf"); font-weight: 400 700; font-display: swap; unicode-range: U+0020-007E, U+00A0-00AA, U+00AC-00BA, U+00BC-024F, U+2010-2027, U+2030-205E, U+20AC, U+2122, U+2190-2193, U+2212; }

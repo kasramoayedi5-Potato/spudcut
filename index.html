@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SpudCut</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <meta name="theme-color" content="#02141a">
+  <!-- تم ذخیره‌شده قبل از نقاشی صفحه، تا سبزِ پیش‌فرض چشمک نزنه -->
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem('spudcut-theme') || 'green'; } catch (e) {}</script>
+  <link rel="stylesheet" href="src/ui/style.css">
+  <link rel="stylesheet" href="src/ui/themes.css">
+  <link rel="stylesheet" href="src/ui/fonts.css">
+</head>
+<body>
+  <div id="rotateHint">گوشی رو بچرخون (حالت افقی)</div>
+  <div id="app">
+    <header class="card topbar">
+      <div class="brand">SpudCut <small id="ver"></small></div>
+      <div class="actions">
+        <button id="btnImport" class="primary">+ وارد کردن ویدیو یا صدا</button>
+        <button id="btnUndo" title="آندو (Ctrl+Z)">↶ برگرد</button>
+        <button id="btnRedo" title="ردو (Ctrl+Y)">↷ دوباره</button>
+        <select id="aspect" title="جهت پروژه">
+          <option value="16:9">۱۶:۹ افقی</option>
+          <option value="9:16">۹:۱۶ عمودی</option>
+        </select>
+        <button id="btnExport" class="primary" title="ساختن فایل MP4">⬇ اکسپورت</button>
+        <button id="btnAi" title="فرمان متنی">📋 فرمان متنی</button>
+        <button id="btnHelp" title="آموزش برنامه">❔ آموزش</button>
+        <span class="themePick"><span id="themeIcon" aria-hidden="true"></span><select id="themeSel" title="رنگ برنامه" aria-label="رنگ برنامه"></select></span>
+        <button id="btnSettings" title="تنظیمات و نصب برنامه">🛠 تنظیمات</button>
+        <button id="btnDonate" title="حمایت از SpudCut">💖 حمایت</button>
+        <button id="btnNew">پروژه‌ی جدید</button>
+        <button id="btnFull" title="تمام‌صفحه (فضای بیشتر روی گوشی)">⛶</button>
+        <span id="saveState"></span>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <aside class="card side">
+        <h3>رسانه</h3>
+        <ul id="mediaList"></ul>
+      </aside>
+      <section class="card preview">
+        <div class="stage-wrap">
+          <div id="stage" data-aspect="16:9">
+            <canvas id="bgBlur"></canvas>
+            <video id="vid" class="pv" playsinline></video>
+            <div id="textLayer"></div>
+            <div id="empty">هنوز ویدیویی نیست.<br>«وارد کردن ویدیو یا صدا» رو بزن.</div>
+          </div>
+        </div>
+        <div class="transport">
+          <button id="btnStart" title="برو اول">⏮</button>
+          <button id="btnPlay" title="پخش / توقف (Space)">▶</button>
+          <span id="timeLabel">0:00.0 / 0:00.0</span>
+          <button id="btnBig" title="تصویر بزرگ: پنل‌های کناری قایم می‌شن">🔍 تصویر بزرگ</button>
+        </div>
+      </section>
+      <aside class="card side props" id="props">
+        <h3>ویژگی‌ها <button id="btnPropsClose" class="x" title="بستن">✕</button></h3>
+        <p class="hint" id="insEmpty">یه کلیپ رو انتخاب کن.</p>
+        <div id="insBody" hidden>
+          <div class="ins-title" id="insTitle"></div>
+          <div class="hint" id="insInfo"></div>
+          <div id="insTabs" class="ins-tabs"></div>
+          <div class="ins-sec" id="insTextSec">
+            <label for="insText">متن روی تصویر</label>
+            <textarea id="insText" rows="3"></textarea>
+            <button id="insTranslate" title="همه‌ی زیرنویس‌های انگلیسی این ترک فارسی می‌شن">🌐 ترجمه‌ی زیرنویس‌ها به فارسی</button>
+            <label for="insTStyle">استایل</label>
+            <select id="insTStyle"></select>
+            <label for="insTPos">جای متن</label>
+            <select id="insTPos"></select>
+            <label for="insTSize">اندازه <b id="insTSizeVal"></b></label>
+            <input type="range" id="insTSize" min="50" max="200" step="5">
+          </div>
+          <div class="ins-sec" id="insAudioSec">
+            <label for="insVol">میزان صدا <b id="insVolVal"></b></label>
+            <input type="range" id="insVol" min="0" max="200" step="1">
+            <label class="chk"><input type="checkbox" id="insMute"> بی‌صدا</label>
+            <label for="insFi">محو شدن اول (فید این) <b id="insFiVal"></b></label>
+            <input type="range" id="insFi" min="0" max="5" step="0.1">
+            <label for="insFo">محو شدن آخر (فید اوت) <b id="insFoVal"></b></label>
+            <input type="range" id="insFo" min="0" max="5" step="0.1">
+            <div id="insDuckBox">
+              <label class="chk"><input type="checkbox" id="insDuckOn"> داکینگ: موقع حرف زدن آروم شو</label>
+              <label for="insDuck">چقدر آروم بشه <b id="insDuckVal"></b></label>
+              <input type="range" id="insDuck" min="10" max="90" step="5">
+            </div>
+            <details id="insSilence">
+              <summary>حذف سکوت</summary>
+              <label for="insSilLevel">حساسیت (بیشتر = بیشتر حذف می‌کنه) <b id="insSilLevelVal"></b></label><input type="range" id="insSilLevel" min="5" max="90" step="5">
+              <label for="insSilGap">مکث‌های بلندتر از <b id="insSilGapVal"></b></label><input type="range" id="insSilGap" min="0.3" max="3" step="0.1">
+              <p id="insSilInfo"></p>
+              <button id="insSilRun">✂ سکوت‌ها رو حذف کن</button>
+            </details>
+            <button id="insSubs" title="تبدیل حرف‌های این کلیپ به زیرنویس، روی دستگاه خودت">💬 زیرنویس خودکار</button>
+            <button id="insDetach" title="صدای این ویدیو تو یه ترک صدای جدا می‌ره">🔊 جدا کردن صدا از ویدیو</button>
+          </div>
+          <div class="ins-sec" id="insSpeedSec">
+            <label for="insSpeed">سرعت <b id="insSpeedVal"></b></label>
+            <input type="range" id="insSpeed" min="25" max="400" step="5">
+            <label><input type="checkbox" id="insPitch"> صدا عوض نشه (موقع تند/کند کردن)</label>
+          </div>
+          <div class="ins-sec" id="insXfadeSec">
+            <button id="insXfade" title="این کلیپ نرم از تو کلیپ قبلی همین ترک درمیاد">🌫 محو از کلیپ قبلی</button>
+          </div>
+          <div class="ins-sec" id="insVideoSec">
+            <button id="insFreeze" title="یه فریم ثابت ۲ ثانیه‌ای تو جای سر پخش می‌ذاره">❄ فریز فریم</button>
+            <label for="insScale">اندازه‌ی تصویر (زوم) <b id="insScaleVal"></b></label>
+            <input type="range" id="insScale" min="10" max="400" step="1">
+            <label for="insX">جای افقی <b id="insXVal"></b></label>
+            <input type="range" id="insX" min="-100" max="100" step="1">
+            <label for="insY">جای عمودی <b id="insYVal"></b></label>
+            <input type="range" id="insY" min="-100" max="100" step="1">
+            <button id="insTfReset">برگردوندن اندازه و جا</button>
+            <label for="insFit">جا شدن تو کادر</label>
+            <select id="insFit"></select>
+            <details id="insKeySec">
+              <summary>پرده‌ی سبز (کروما کی)</summary>
+              <label class="chk"><input type="checkbox" id="insKeyOn"> رنگ پرده رو حذف کن</label>
+              <button id="insKeyPick">🎯 رنگ پرده رو از روی تصویر بردار</button>
+              <label for="insKeyColor">رنگ پرده</label><input type="color" id="insKeyColor">
+              <label for="insKeySim">قدرت حذف <b id="insKeySimVal"></b></label><input type="range" id="insKeySim" min="0" max="100" step="1">
+              <label for="insKeySmooth">نرمی لبه <b id="insKeySmoothVal"></b></label><input type="range" id="insKeySmooth" min="0" max="100" step="1">
+              <label for="insKeySpill">پاک کردن ته‌رنگ <b id="insKeySpillVal"></b></label><input type="range" id="insKeySpill" min="0" max="100" step="1">
+            </details>
+            <details>
+              <summary>برش تصویر (کراپ)</summary>
+              <label for="insCL">از چپ <b id="insCLVal"></b></label><input type="range" id="insCL" min="0" max="45" step="1">
+              <label for="insCT">از بالا <b id="insCTVal"></b></label><input type="range" id="insCT" min="0" max="45" step="1">
+              <label for="insCR">از راست <b id="insCRVal"></b></label><input type="range" id="insCR" min="0" max="45" step="1">
+              <label for="insCB">از پایین <b id="insCBVal"></b></label><input type="range" id="insCB" min="0" max="45" step="1">
+            </details>
+          </div>
+          <div class="ins-sec" id="insTrSec">
+            <label for="insTrIn">ترنزیشن ورود <b id="insTrInDurVal"></b></label>
+            <select id="insTrIn"></select>
+            <input type="range" id="insTrInDur" min="1" max="30" step="1">
+            <label for="insTrOut">ترنزیشن خروج <b id="insTrOutDurVal"></b></label>
+            <select id="insTrOut"></select>
+            <input type="range" id="insTrOutDur" min="1" max="30" step="1">
+          </div>
+          <div class="ins-actions">
+            <button id="insDup">⧉ تکثیر</button>
+            <button id="insDel">🗑 حذف</button>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <div id="splitter" title="بکش تا صفحه‌ی پخش بزرگ و کوچیک بشه (دابل‌کلیک: حالت اول)"></div>
+    <section class="card timeline" id="timeline">
+      <div class="tl-tools">
+        <button id="btnSplit" title="برش تو جای سر پخش (Ctrl+B)">✂ برش</button>
+        <button id="btnDelete" title="حذف کلیپ انتخاب‌شده (Delete). با Shift جای خالی بسته می‌شه">🗑 حذف</button>
+        <button id="btnDup" title="تکثیر کلیپ انتخاب‌شده (Ctrl+D)">⧉</button>
+        <button id="btnText" title="اضافه کردن متن تو جای سر پخش">T+ متن</button>
+        <button id="btnFreeze" title="فریز فریم: یه تصویر ثابت ۲ ثانیه‌ای از جای سر پخش">❄ فریز</button>
+        <button id="btnRec" title="ضبط صدا از جای سر پخش">🎙 ضبط</button>
+        <select id="selAddTrack" title="اضافه کردن ترک">
+          <option value="">+ ترک</option>
+          <option value="video">ترک ویدیو</option>
+          <option value="audio">ترک صدا</option>
+          <option value="text">ترک متن</option>
+        </select>
+        <button id="btnProps" title="ویژگی‌های کلیپ انتخاب‌شده">⚙</button>
+        <span class="sp"></span>
+        <button id="btnZoomOut" title="کوچیک‌تر">−</button>
+        <input type="range" id="zoomRange" min="0" max="100" step="1" title="بکش تا تایم‌لاین کوچیک و بزرگ بشه" aria-label="زوم تایم‌لاین">
+        <button id="btnZoomIn" title="بزرگ‌تر">+</button>
+      </div>
+      <div class="tl-body" id="tlBody">
+        <div class="tl-labels" id="tlLabels"></div>
+        <div class="tl-scroll" id="tlScroll">
+          <div class="tl-inner" id="tlInner">
+            <div id="ruler"></div>
+            <div id="tracks"></div>
+            <div id="playhead"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="statusbar">
+      <span id="spaceText"></span>
+      <div class="bar"><div id="spaceFill"></div></div>
+      <span id="proxyState"></span>
+      <button id="btnTemp" title="فایل‌های موقت و پروکسی">🧹 موقتی‌ها</button>
+      <button id="btnPermit" hidden>اجازه‌ی دسترسی به ویدیوها</button>
+    </footer>
+  </div>
+
+  <div id="toast" hidden></div>
+  <input type="file" id="fileInput" multiple hidden>
+  <script type="module" src="src/ui/i18n.js"></script>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

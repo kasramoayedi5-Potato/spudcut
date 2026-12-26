@@ -1,0 +1,2 @@
+mpg123-decoder 1.0.3 (https://github.com/eshaz/wasm-audio-decoders)
+Wrapper: MIT. Contains mpg123 compiled to WebAssembly: LGPL-2.1.

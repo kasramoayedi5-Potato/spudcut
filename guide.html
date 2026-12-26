@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>راهنمای SpudCut</title>
+<link rel="stylesheet" href="src/ui/fonts.css">
+<style>body{font-family:"SC Read",Tahoma,sans-serif;background:#0a1f1c;color:#e8f5f0;max-width:640px;margin:auto;padding:16px;line-height:2}h2{color:#5fd8a0}a{color:#a98bff}</style></head><body>
+<div id="fa">
+<h2>شروع سریع</h2>
+<ol><li>لینک رو تو کروم یا سافاری باز کن و گوشی رو افقی بگیر.</li><li>«وارد کردن ویدیو یا صدا» رو بزن.</li><li>کلیپ رو روی نوار پایین ببر و ببر و بچین.</li><li>«اکسپورت» رو بزن. روی گوشی ضعیف ۷۲۰ رو انتخاب کن.</li></ol>
+<h2>اگه گیر کردی</h2><p>دکمه‌ی «🩺 گزارش» ← «کپی گزارش» ← همراه یه اسکرین‌شات برای سازنده بفرست.</p>
+<p>داده‌ی مرورگر (حداقل مال SpudCut) رو پاک نکن، وگرنه پروژه‌ت می‌پره. ویدیوهات جایی آپلود نمی‌شن.</p>
+<h2>هنوز آزمایشی</h2><ul><li>آیفون ۸ و iOS 16 (رو گوشی واقعی تست نشده؛ صدای ogg، opus و flac هم خونده نمی‌شه).</li><li>زیرنویس فارسی و مترجم.</li></ul>
+<h2>تیکه‌های متن‌باز</h2><p dir="ltr">mediabunny, @mediabunny/aac-encoder (MPL-2.0) · @audio/decode-aac / FAAD2 (GPL-2.0) · mpg123-decoder (MIT, LGPL-2.1) · transformers.js (Apache-2.0) · ONNX Runtime (MIT) · Whisper (MIT) · NLLB (CC-BY-NC 4.0)</p>
+<p>این برنامه غیرتجاریه و فروشی نیست.</p></div>
+<div id="en" dir="ltr" lang="en" hidden>
+<h2>Quick start</h2>
+<ol><li>Open the link in Chrome or Safari and hold the phone sideways.</li><li>Tap “Import video or audio”.</li><li>Cut and arrange the clip on the bottom timeline.</li><li>Tap “Export”. On a weak phone, pick 720p.</li></ol>
+<h2>If you get stuck</h2><p>Tap “🩺 Report” → “Copy report” → send it to the maker with a screenshot. (The report text is in Persian.)</p>
+<p>Don't clear browser data (at least SpudCut's), or your project is lost. Your videos are never uploaded.</p>
+<h2>Still experimental</h2><ul><li>iPhone 8 and iOS 16 (not tested on a real phone; ogg, opus and flac audio can't be read).</li><li>Persian subtitles and the translator.</li></ul>
+<h2>Open-source parts</h2><p>mediabunny, @mediabunny/aac-encoder (MPL-2.0) · @audio/decode-aac / FAAD2 (GPL-2.0) · mpg123-decoder (MIT, LGPL-2.1) · transformers.js (Apache-2.0) · ONNX Runtime (MIT) · Whisper (MIT) · NLLB (CC-BY-NC 4.0)</p>
+<p>This app is non-commercial and not for sale.</p>
+</div>
+<script>
+let lang; try { lang = localStorage.getItem('spudcut-lang'); } catch {}
+if (lang === 'en') {
+  document.documentElement.lang = 'en'; document.documentElement.dir = 'ltr'; document.title = 'SpudCut guide';
+  document.getElementById('fa').hidden = true; document.getElementById('en').hidden = false;
+}
+</script></body></html>
+

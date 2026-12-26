@@ -1,0 +1,38 @@
+/* تم‌ها: فقط رنگ‌ها رو عوض می‌کنن؛ سبز (پیش‌فرض) همون style.css‌ه */
+:root[data-theme="raven"] {
+  --bg: #100c0b; --card: #1c1513; --card2: #2c201a; --btn: #2a1f1a; --line: #49342a;
+  --accent: #ff8c42; --accent2: #6fa8ff; --text: #f8f1ec; --muted: #b8a69d;
+  --ic1: #ff8c42; --ic2: #ff8c42;
+}
+:root[data-theme="berry"] {
+  color-scheme: light;
+  --bg: #ffe9ee; --card: #fff7f8; --card2: #ffdbe3; --btn: #ffe3e9; --line: #f0a9ba;
+  --accent: #c3194b; --accent2: #2f7a45; --text: #4a1224; --muted: #874055;
+  --ic1: #c3194b; --ic2: #c3194b;
+}
+:root[data-theme="firoozeh"] {
+  --bg: #02151e; --card: #05222e; --card2: #083343; --btn: #083646; --line: #105567;
+  --accent: #0fdcf2; --accent2: #f2cf7a; --text: #effcfe; --muted: #9cc9d3;
+  --ic1: #0fdcf2; --ic2: #0fdcf2;
+}
+/* نوشته‌ی روی دکمه‌ی اصلی و روی کلیپ‌ها */
+:root[data-theme="raven"] button.primary { color: #1a0d00; }
+:root[data-theme="berry"] button.primary { color: #fff; }
+:root[data-theme="firoozeh"] button.primary { color: #032a2a; }
+:root[data-theme="raven"] .ins-tabs button.on { color: #1a0d00; }
+:root[data-theme="berry"] .ins-tabs button.on { color: #fff; }
+:root[data-theme="firoozeh"] .ins-tabs button.on { color: #032a2a; }
+/* توت‌فرنگی روشنه: دکمه‌ها لبه‌ی پایین پررنگ دارن تا رو کارت گم نشن */
+:root[data-theme="berry"] :is(button, select) { border-color: #e58aa0; box-shadow: 0 2px 0 #e58aa0; }
+:root[data-theme="berry"] button:hover:not(:disabled) { background: var(--card2); border-color: var(--accent); }
+:root[data-theme="berry"] button:active:not(:disabled) { transform: translateY(2px); box-shadow: none; }
+:root[data-theme="berry"] :is(button.primary, .ins-tabs button.on) { background: var(--accent); border-color: #8e0f35; box-shadow: 0 2px 0 #8e0f35; }
+/* کلیپ‌ها و پیش‌نمایش تیره می‌مونن، پس نوشته‌شون روشنه */
+:root[data-theme="berry"] .clip { color: #fff; }
+:root[data-theme="berry"] #empty { color: #f0c4d0; }
+:root[data-theme="berry"] .trk { background: rgba(74,18,36,0.04); border-bottom-color: rgba(74,18,36,0.1); }
+/* منوی تم جمع‌وجور: بسته که باشه فقط شکلکش دیده می‌شه */
+.themePick { position: relative; display: inline-flex; flex: none; align-items: center; justify-content: center; min-width: 2.8em; align-self: stretch; background: var(--btn); border: 1px solid var(--line); border-radius: 10px; }
+#themeSel { position: absolute; inset: 0; width: 100%; opacity: 0; }
+.themePick:focus-within { outline: 2px solid var(--accent); }
+:root[data-theme="berry"] .themePick { border-color: #e58aa0; box-shadow: 0 2px 0 #e58aa0; }

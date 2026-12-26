@@ -1,82 +1,87 @@
 ![SpudCut](img/banner.png)
 
-# SpudCut (beta)
+# SpudCut  (beta)
 
-ادیتور ویدیوی رایگان و سبک، تو مرورگر، برای یوتیوبر آماتور. بدون حساب کاربری، بدون واترمارک. ویدیوهات جایی آپلود نمی‌شن و همه‌چی رو دستگاه خودته.
+**For the potato people** 🥔
 
-## روی چی کار می‌کنه
-- **لپ‌تاپ و اندروید:** با Chrome یا Edge تازه.
-- **آیفون:** iOS 16.4 به بالا. فعلاً **آزمایشی** (رو آیفون قدیمی واقعی تست نشده).
-- گوشی رو افقی بگیر.
+[فارسی](README.fa.md)
 
-## اجرا
-- **ویندوز:** روی `start.bat` دوبار کلیک کن. یه پنجره‌ی سیاه باز می‌شه (نبندش) و برنامه تو مرورگر میاد.
-- **گوشی اندروید با کابل (برای تست):** `phone.bat`.
-- **لینک اینترنتی:** اگه سازنده لینک داده، بازش کن و از منوی مرورگر «نصب» یا «Add to Home Screen» رو بزن. بعد از بار اول بدون اینترنت هم باز می‌شه.
+A free, lightweight video editor that runs in your browser, made for hobby YouTubers. No account, no watermark. Your videos are never uploaded; everything stays on your device.
 
-دوبار کلیک روی `index.html` کار **نمی‌کنه**.
+## Where it works
+- **Laptop and Android:** a recent **Chrome** only. Other browsers may not work.
+- **iPhone:** iOS 16.4 or newer. **Experimental**: it worked on the 11 Pro Max and 13 Pro Max (no full screen). Export failed on a 7 Plus (iOS 15.8). The iPhone 8 Plus, our target, is not tested yet.
+- Hold your phone sideways.
 
-## شروع سریع
-1. «وارد کردن ویدیو یا صدا».
-2. رو تایم‌لاین (نوار پایین) ببر و بچین.
-3. «اکسپورت» ← کیفیت ← «شروع اکسپورت» ← «ذخیره».
+## Running it
+- **Windows:** double-click `start.bat`. A black window opens (keep it open) and the app appears in your browser.
+- **Android over USB (for testing):** `phone.bat`.
+- **Web link:** open it, then choose "Install" or "Add to Home Screen" in the browser menu. After the first visit it also opens offline. On iPhone, "Add to Home Screen" also gives you the SpudCut icon and name.
 
-بار اول آموزش خودش باز می‌شه. «❔ آموزش» دوباره بازش می‌کنه و ❔ کنار هر بخش، آموزش همون بخشه.
+Double-clicking `index.html` does **not** work.
 
-## امکانات
-- **💖 حمایت:** آدرس کیف پول سازنده با دکمه‌ی کپی.
-- **مبدل داخلی:** فایلی که مرورگر نمی‌فهمه (مثل AVI، WMV، FLV یا صدای AC3) موقع وارد کردن خودکار تبدیل می‌شه؛ روی خود دستگاه.
-- **برش:** ✂ یا Ctrl+B تقسیم؛ لبه‌ی کلیپ رو بکش تا کوتاه شه؛ Delete حذف؛ Shift+Delete حذف و بستن جای خالی؛ Ctrl+D تکثیر؛ Space پخش.
-- **↶ برگرد / دوباره** (Ctrl+Z / Ctrl+Y) و ذخیره‌ی خودکار.
-- **چند ترک** ویدیو، صدا و متن. ترک بالاتر روی پایینی دیده می‌شه (حداکثر دو تصویر هم‌زمان).
-- **تصویر:** بزرگ و کوچک کردن، جابه‌جایی، کراپ، عکس‌تو‌عکس، پرده‌ی سبز.
-- **صدا:** میزان، بی‌صدا، فید، جدا کردن صدا، کم شدن موزیک موقع حرف زدن (داکینگ)، ضبط صدا (میکروفون لازمه)، حذف سکوت.
-- **سرعت** (۰.۲۵ تا ۴)، فریز فریم، ترنزیشن.
-- **متن** با چند استایل.
-- **زیرنویس خودکار** (Whisper) و **مترجم**. فارسی و مترجم آزمایشی‌ان. ترجمه با کپی/چسبوندن تو یه چت هم می‌شه.
-- **📋 فرمان متنی**، تم رنگی، تنظیمات.
+## Quick start
+1. Import a video or sound.
+2. Cut and arrange it on the timeline (the bottom bar).
+3. Export → pick the quality → start → save.
 
-## 📋 فرمان متنی
-خود برنامه هوش مصنوعی برای ادیت نداره؛ تو رابط بین برنامه و یه چت (مثل Claude) هستی:
-1. بنویس چی می‌خوای.
-2. دلبخواه: «📸 عکس از کادر» (تصویر همون لحظه).
-3. «کپی کن» و تو چت بچسبون. اگه عکس گرفتی، «کپی عکس» (یا «ذخیره‌ی عکس») و اونم بده.
-4. کل جواب رو برگردون، فهرست کارها رو بخون و «اجرا کن». با یه ↶ برمی‌گرده.
+A tutorial opens the first time, and there's a ❔ next to each section. You can skip it or step back.
 
-## اکسپورت
-- MP4، ۷۲۰ یا ۱۰۸۰، ۲۴/۳۰/۶۰ فریم (بیشتر از فریم‌ریت ویدیوی اصلی نه)، ۱۶:۹ یا ۹:۱۶.
-- کیفیت کم حجم کمتری می‌ده. حجم تقریبی قبل از شروع نشون داده می‌شه.
-- گوشی ضعیف: ۷۲۰.
+## Features
+- **Cutting:** ✂ or Ctrl+B to split, drag a clip's edge to trim, Delete to remove, Shift+Delete to remove and close the gap, Ctrl+D to duplicate, Space to play.
+- **Undo / redo** (Ctrl+Z / Ctrl+Y) and autosave.
+- **Multiple tracks** for video, audio and text. Higher tracks show on top (two pictures at once at most).
+- **Picture:** resize, move, crop, picture-in-picture, green screen.
+- **Motion:** keyframes, presets, rotate, flip, stretch, anchor point, curved path, colored background.
+- **Audio:** volume, mute, fade, detach audio, ducking (music gets quieter while you talk), voice recording (needs a mic), silence removal.
+- **Speed** (0.25x to 4x, with an option to keep the voice unchanged), freeze frame, transitions, crossfade.
+- **Text** with a few styles.
+- **Auto subtitles** (Whisper) and a **translator**. Persian and the translator are experimental.
+- **Built-in converter:** files the browser can't read (AVI, WMV, FLV, AC3 audio and so on) are converted on your device.
+- **Text commands**, color themes, settings.
+- **💖 Support:** the maker's wallet addresses with a copy button.
 
-## مدل‌های زیرنویس و ترجمه
-بار اول از اینترنت دانلود می‌شن. برای دانلود دستی تو ویندوز: `download-models.bat` و `download-translator.bat`. توضیح بیشتر: `models/README.txt`.
+## Text commands
+The app has no AI of its own. You carry messages between it and a chatbot (such as Claude):
+1. Write what you want.
+2. Optional: take a snapshot of the current frame.
+3. Copy the text (and the picture, if you took one) into the chat.
+4. Paste the whole answer back, read the list of actions and run it. One undo reverts it.
 
-## حواست باشه
-- **داده‌ی مرورگر (حداقل مال SpudCut) رو پاک نکن**، وگرنه پروژه‌ت می‌پره.
-- فایل‌های موقت خودشون پاک می‌شن؛ دکمه‌ی 🧹 هم هست.
-- رو iOS 16 صدای ogg، opus و flac خونده نمی‌شه.
+## Export
+- MP4, 720p or 1080p, 24/30/60 fps (never above your source), 16:9 or 9:16.
+- Lower quality means a smaller file. The estimated size is shown before you start.
+- On a weak phone, use 720p.
 
-## گیر کردی؟
-«🩺 گزارش» ← «کپی گزارش» ← با یه اسکرین‌شات برای سازنده بفرست.
+## Subtitle and translation models
+They download from the internet the first time. For a manual download on Windows: `download-models.bat` and `download-translator.bat`. More in `models/README.txt`.
 
-## برای کسی که میزبانیش می‌کنه
-کل پوشه‌ی `VideoEditor` (با `bench` و `tour`، بدون فایل‌های مدل) رو روی یه میزبان https مثل Netlify Drop بذار.
+## Good to know
+- **Don't clear SpudCut's browser data**, or your project is gone.
+- Temporary files clean themselves up; there's also a 🧹 button.
+- On iOS 16, ogg, opus and flac audio can't be read.
 
-## مجوزها
-کد SpudCut متن‌بازه (GPL-3.0، فایل `LICENSE`)؛ اسم و لوگو نه. مدل ترجمه فقط استفاده‌ی غیرتجاری داره. جزئیات: `THIRD-PARTY.md`.
-mediabunny و aac-encoder (MPL-2.0) · FAAD2 (GPL-2.0) · mpg123-decoder (MIT, LGPL-2.1) · transformers.js (Apache-2.0) · ONNX Runtime و Whisper (MIT) · NLLB (CC-BY-NC 4.0)
+## Stuck?
+Press 🩺, copy the report and send it to the maker with a screenshot.
 
-- محو از کلیپ قبلی (روی همون ترک) و گزینه‌ی «صدا عوض نشه» موقع تغییر سرعت.
+## Hosting it
+Put the whole app folder (with `bench` and `tour`, without model files) on any https host.
 
-- حرکت (0.2.7): کی‌فریم، حالت‌های آماده، چرخش، برعکس، کشیدگی و پس‌زمینه‌ی رنگی.
-- (0.3.5) لنگر افقی/عمودی (مرکز چرخش و زوم) و «خم مسیر» (حرکت کمانی بین کی‌فریم‌ها).
+## Licenses
+SpudCut's code is open source (GPL-3.0, see `LICENSE`). The translation model is for non-commercial use only. Details: `THIRD-PARTY.md`.
+mediabunny and aac-encoder (MPL-2.0) · FAAD2 (GPL-2.0) · mpg123-decoder (MIT, LGPL-2.1) · transformers.js (Apache-2.0) · ONNX Runtime and Whisper (MIT) · NLLB (CC-BY-NC 4.0)
 
-## Official SpudCut / نسخه‌ی رسمی
-- Official app: (link coming soon)
-- Official code: (link coming soon)
-- Donate, ONLY these addresses:
+## Who made it
+- **Kasra**: idea, decisions, testing and heart attacks.
+- **Claude** (AI by Anthropic): wrote the code.
+
+## Official SpudCut
+- Official app: https://kasramoayedi5-potato.github.io/spudcut/
+- Official code: https://github.com/kasramoayedi5-Potato/spudcut
+- Donate, **ONLY** to these addresses:
   - Ethereum / BNB Smart Chain (and Arbitrum, Base, Optimism): `0x21f8bc609F7d26dC76E91b058e92eeC68558fdA3`
   - Solana: `HNjJ5pc9KmgxghmaTq4LQJ1pzUYuTADhweTbWyhBmVfn`
 
-The code is GPL-3.0. The **SpudCut name and logo are not**: you may fork the code, but give your version a different name and logo.
-هر جای دیگه با آدرس کیف پول متفاوت، رسمی نیست.
+Anything with a different wallet address is not official.
+
+The code is GPL-3.0. The **SpudCut name and logo are not**: you may fork the code, but give your version a different name and logo. (I'd still love it if you used mine. It comes with a potato. Yours probably doesn't. 🥔)

@@ -1,5 +1,5 @@
 // کار بدون اینترنت: اول شبکه (که نسخه‌ی تازه بیاد)، اگه نبود از کش
-const CACHE = 'spudcut-0.5.1';
+const CACHE = 'spudcut-0.5.2';
 const CORE = [
   "img/dog-wait.webp",
   "img/dog-done.webp",
@@ -41,6 +41,7 @@ const CORE = [
   "index.html",
   "manifest.webmanifest",
   "icons/icon-192.png",
+  "icons/apple-touch-icon.png",
   "icons/icon-512.png",
   "src/core/assets.js",
   "src/core/crossfade.js",

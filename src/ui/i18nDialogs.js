@@ -1,5 +1,9 @@
 // ترجمه‌ی انگلیسیِ پنجره‌ها (مرحله‌ی ۲). هر خط: فارسی|انگلیسی
 export const DIALOGS = `💖 حمایت|💖 Donate
+نسخه‌ی برنامه:|App version:
+به‌روزرسانی|Update
+دارم نسخه‌ی تازه رو می‌گیرم…|Getting the latest version…
+❌ نشد؛ اینترنت رو چک کن و دوباره بزن|❌ Failed; check your internet and try again
 حمایت از SpudCut|Support SpudCut
 حمایت از SpudCut 🥔|Support SpudCut 🥔
 SpudCut رایگانه. اگه به کارت اومد و دلت خواست، می‌تونی یه سیب‌زمینی مهمونم کنی.|SpudCut is free. If it helped you and you feel like it, you can buy me a potato.

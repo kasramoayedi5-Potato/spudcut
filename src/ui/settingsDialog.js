@@ -6,6 +6,7 @@ const MODEL_CACHE = 'transformers-cache';
 const HTML = `
 <div class="card dlg">
   <h3>تنظیمات <small id="stVer"></small></h3>
+  <div class="tmp-row"><span>نسخه‌ی برنامه: <b id="stNow" dir="ltr"></b></span><button id="stUpdate">به‌روزرسانی</button></div>
   <div class="tmp-row"><span>نصب مثل برنامه</span><button id="stInstall">نصب</button></div>
   <p class="hint" id="stInstallMsg"></p>
   <div class="tmp-row"><span>مرورگر خودسر پروژه رو پاک نکنه</span><button id="stKeep">فعال کن</button></div>
@@ -22,6 +23,30 @@ export function createSettingsDialog({ version }) {
   document.body.appendChild(root);
   const $ = (id) => root.querySelector(`#${id}`);
   $('stVer').textContent = version;
+  $('stNow').textContent = version;
+
+  // فایل‌ها رو دوباره از اینترنت می‌گیره و برنامه رو باز می‌کنه؛ پروژه و مدل‌ها دست نمی‌خورن
+  $('stUpdate').onclick = async () => {
+    const button = $('stUpdate');
+    button.disabled = true;
+    toast('دارم نسخه‌ی تازه رو می‌گیرم…');
+    try {
+      const fresh = (url) => fetch(url, { cache: 'reload' }).then((r) => { if (!r.ok) throw new Error(r.status); return r; });
+      await fresh('sw.js');
+      // همه‌ی فایل‌هایی که قبلاً گرفته شدن، تا نسخه‌ی قدیمیِ حافظه‌ی مرورگر نمونه
+      const urls = new Set([location.href]);
+      for (const key of (await globalThis.caches?.keys()) || []) {
+        if (!key.startsWith('spudcut-')) continue;
+        for (const req of await (await caches.open(key)).keys()) urls.add(req.url);
+      }
+      await Promise.allSettled([...urls].map(fresh));
+      await (await navigator.serviceWorker?.getRegistration())?.update();
+      location.reload();
+    } catch {
+      toast('❌ نشد؛ اینترنت رو چک کن و دوباره بزن');
+      button.disabled = false;
+    }
+  };
 
   let installEvent = null;
   const installed = () => !!window.matchMedia?.('(display-mode: standalone), (display-mode: fullscreen)').matches;

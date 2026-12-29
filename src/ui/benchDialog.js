@@ -3,7 +3,7 @@ import { addHelp } from './sectionHelp.js';
 import { mascotResult } from './mascots.js';
 import { currentPlan, loadBench, makePlan, saveBench, rate, deviceKind } from '../core/autoPlan.js';
 
-function encodeOnce(height) {
+function encodeOnce(height, opts, limit) {
   return new Promise((done) => {
     let worker;
     const end = (result) => { clearTimeout(timer); worker?.terminate(); done(result); };
@@ -12,13 +12,30 @@ function encodeOnce(height) {
       worker = new Worker(new URL('../export/benchWorker.js', import.meta.url), { type: 'module' });
       worker.onmessage = (e) => end(e.data);
       worker.onerror = () => end({ fps: 0 });
-      worker.postMessage({ height });
+      worker.postMessage({ height, opts, limit });
     } catch { end({ fps: 0 }); }
   });
 }
 
+// حالت‌های آزمایشی انکود؛ فقط با «تست دوباره»، و روی امتیاز و خروجی واقعی اثر ندارن
+const MODES = {
+  export: { bitrateMode: 'variable', keyFrameInterval: 5 }, // همون تنظیم خروجی واقعی
+  realtime: { bitrateMode: 'variable', keyFrameInterval: 5, latencyMode: 'realtime' },
+  hardware: { bitrateMode: 'variable', keyFrameInterval: 5, hardwareAcceleration: 'prefer-hardware' },
+  software: { bitrateMode: 'variable', keyFrameInterval: 5, hardwareAcceleration: 'prefer-software' }
+};
+
+async function runModes(bench) {
+  const modes = {};
+  for (const [name, opts] of Object.entries(MODES)) {
+    const r = await encodeOnce(1080, opts, 10000);
+    modes[name] = { fps: Math.round(r.fps * 10) / 10, mbps: r.mbps };
+    saveBench({ ...bench, modes });
+  }
+}
+
 // قبل از هر مرحله نتیجه ذخیره می‌شه؛ اگه صفحه وسط ۱۰۸۰ کرش کنه، دفعه‌ی بعد ۱۰۸۰ «ناموفق» حسابه
-async function runBench() {
+async function runBench(extra) {
   const first = await encodeOnce(720);
   if (first.missing) return null;
   saveBench({ fps720: first.fps, fps1080: 0, at1080: true });
@@ -26,6 +43,7 @@ async function runBench() {
   if (second.missing) return null;
   const bench = { fps720: first.fps, fps1080: second.fps, done: true, steps720: first.steps, steps1080: second.steps };
   saveBench(bench);
+  if (extra && first.fps > 0) await runModes(bench);
   return makePlan(bench);
 }
 
@@ -49,7 +67,7 @@ export function showBench(force = false) {
   go.onclick = async () => {
     go.hidden = later.hidden = true;
     text.textContent = 'در حال تست… چند لحظه صبر کن و از برنامه بیرون نرو.';
-    const plan = await runBench();
+    const plan = await runBench(force);
     text.textContent = plan ? plan.message : 'ویدیوی آزمایشی پیدا نشد (اینترنت رو چک کن). دفعه‌ی بعد دوباره می‌پرسم.';
     if (plan?.can) text.before(scoreView(loadBench()));
     go.textContent = 'دوباره تست کن';

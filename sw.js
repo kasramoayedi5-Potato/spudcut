@@ -1,5 +1,5 @@
 // کار بدون اینترنت: اول شبکه (که نسخه‌ی تازه بیاد)، اگه نبود از کش
-const CACHE = 'spudcut-0.5.4';
+const CACHE = 'spudcut-0.5.5';
 const CORE = [
   "img/dog-wait.webp",
   "img/dog-done.webp",

@@ -3,7 +3,7 @@ import { addHelp } from './sectionHelp.js';
 import { mascotResult } from './mascots.js';
 import { currentPlan, loadBench, makePlan, saveBench, rate, deviceKind } from '../core/autoPlan.js';
 
-function encodeOnce(height, opts, limit) {
+function encodeOnce(height, opts, limit, via) {
   return new Promise((done) => {
     let worker;
     const end = (result) => { clearTimeout(timer); worker?.terminate(); done(result); };
@@ -12,7 +12,7 @@ function encodeOnce(height, opts, limit) {
       worker = new Worker(new URL('../export/benchWorker.js', import.meta.url), { type: 'module' });
       worker.onmessage = (e) => end(e.data);
       worker.onerror = () => end({ fps: 0 });
-      worker.postMessage({ height, opts, limit });
+      worker.postMessage({ height, opts, limit, via });
     } catch { end({ fps: 0 }); }
   });
 }
@@ -27,8 +27,13 @@ const MODES = {
 
 async function runModes(bench) {
   const modes = {};
-  for (const [name, opts] of Object.entries(MODES)) {
-    const r = await encodeOnce(1080, opts, 10000);
+  const trials = [
+    ...Object.entries(MODES).map(([name, opts]) => [name, opts, 'gpu']),
+    ['noCanvas', MODES.export, 'direct'],
+    ['cpuCanvas', MODES.export, 'cpu']
+  ];
+  for (const [name, opts, via] of trials) {
+    const r = await encodeOnce(1080, opts, 10000, via);
     modes[name] = { fps: Math.round(r.fps * 10) / 10, mbps: r.mbps };
     saveBench({ ...bench, modes });
   }

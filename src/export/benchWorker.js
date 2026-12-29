@@ -1,7 +1,8 @@
 // انکود آزمایشی ۷۲۰/۱۰۸۰ با ویدیوی آماده‌ی پوشه‌ی bench؛ هیچ‌چی ذخیره نمی‌شه
 import * as lib from '../vendor/mediabunny.min.mjs';
 
-async function encode(height, opts = {}, limit = 20000) {
+// via: 'gpu' تخته‌ی معمولی، 'cpu' تخته تو رم، 'direct' بدون تخته
+async function encode(height, opts = {}, limit = 20000, via = 'gpu') {
   const res = await fetch(new URL(`../../bench/s${height}.sample`, import.meta.url));
   if (!res.ok) throw Object.assign(new Error('sample missing'), { missing: true });
   const input = new lib.Input({ source: new lib.BlobSource(await res.blob()), formats: lib.ALL_FORMATS });
@@ -10,9 +11,10 @@ async function encode(height, opts = {}, limit = 20000) {
   const bitrate = height === 720 ? 4e6 : 8e6;
   if (!(await track.canDecode()) || !(await lib.canEncodeVideo('avc', { width, height, bitrate, ...opts }))) throw new Error('unsupported');
   const canvas = new OffscreenCanvas(width, height);
-  const ctx = canvas.getContext('2d');
+  const ctx = canvas.getContext('2d', via === 'cpu' ? { willReadFrequently: true } : undefined);
   const output = new lib.Output({ format: new lib.Mp4OutputFormat(), target: new lib.BufferTarget() });
-  const source = new lib.CanvasSource(canvas, { codec: 'avc', bitrate, ...opts });
+  const config = { codec: 'avc', bitrate, ...opts };
+  const source = via === 'direct' ? new lib.VideoSampleSource(config) : new lib.CanvasSource(canvas, config);
   output.addVideoTrack(source, { frameRate: 30 });
   await output.start();
   const begin = performance.now();
@@ -27,10 +29,17 @@ async function encode(height, opts = {}, limit = 20000) {
     let mark = performance.now();
     for await (const sample of sink.samples()) {
       const t0 = performance.now();
-      sample.draw(ctx, 0, 0, width, height);
-      sample.close();
+      if (via !== 'direct') {
+        sample.draw(ctx, 0, 0, width, height);
+        sample.close();
+      }
       const t1 = performance.now();
-      await source.add(n++ / 30, 1 / 30);
+      if (via === 'direct') {
+        sample.setTimestamp(n++ / 30);
+        sample.setDuration(1 / 30);
+        await source.add(sample);
+        sample.close();
+      } else await source.add(n++ / 30, 1 / 30);
       {
         const t2 = performance.now();
         if (n > 30) { ms.read += t0 - mark; ms.draw += t1 - t0; ms.enc += t2 - t1; }
@@ -55,7 +64,7 @@ async function encode(height, opts = {}, limit = 20000) {
 
 self.onmessage = async ({ data }) => {
   try {
-    self.postMessage(await encode(data.height, data.opts, data.limit));
+    self.postMessage(await encode(data.height, data.opts, data.limit, data.via));
   } catch (e) {
     self.postMessage({ fps: 0, missing: !!e.missing });
   }

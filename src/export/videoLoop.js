@@ -2,6 +2,7 @@
 // با همون هندسه‌ی پیش‌نمایش می‌کشه، متن‌ها رو روش می‌ذاره و به انکودر می‌ده
 import { frameRange } from './plan.js';
 import { breathe } from './breathe.js';
+import { plainLayer, plainSample } from './directFrame.js';
 import { createKeyer } from '../core/keyer.js';
 import { drawTexts, loadTextFonts } from './textRender.js';
 import { layersAt, needsBlur, sceneSrcTime } from '../core/layout.js';
@@ -105,7 +106,7 @@ export function drawLayer(ctx, sample, st, W, H, key = null) {
 }
 
 // tracks: شناسه‌ی رسانه ← ترک تصویر ورودی
-export async function runVideo({ lib, job, tracks, canvas, ctx, source, fps, progress, total }) {
+export async function runVideo({ lib, job, tracks, canvas, ctx, source, fps, progress, total, direct }) {
   const { width: W, height: H, texts, scene } = job;
   ctx.imageSmoothingQuality = 'high';
   const bufs = {
@@ -131,26 +132,45 @@ export async function runVideo({ lib, job, tracks, canvas, ctx, source, fps, pro
     for (let k = 0; k < total; k++) {
       progress.check();
       const t = k / fps;
-      ctx.globalAlpha = 1;
-      ctx.fillStyle = '#000';
-      ctx.fillRect(0, 0, W, H);
       const layers = layersAt(scene, t);
-      if (layers[0]?.bgColor) { ctx.fillStyle = layers[0].bgColor; ctx.fillRect(0, 0, W, H); }
-      for (let i = 0; i < layers.length; i++) {
-        const st = layers[i];
-        const sample = await feederOf(st.clip).next();
-        if (!sample) continue;
-        if (i === 0 && needsBlur(st)) {
-          ctx.save();
-          ctx.globalAlpha = st.alpha;
-          blurBackground(ctx, sample, st, W, H, bufs);
-          ctx.restore();
+      const active = texts.filter((x) => x.start <= t + 1e-9 && t < x.end - 1e-9);
+      const samples = [];
+      for (const st of layers) samples.push(await feederOf(st.clip).next());
+
+      let frame = null;
+      if (direct.on && plainLayer(layers, active) && samples[0] && plainSample(samples[0], W, H)) {
+        frame = samples[0].clone();
+        frame.setTimestamp(t);
+        frame.setDuration(1 / fps);
+        direct.used++;
+      } else {
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = '#000';
+        ctx.fillRect(0, 0, W, H);
+        if (layers[0]?.bgColor) { ctx.fillStyle = layers[0].bgColor; ctx.fillRect(0, 0, W, H); }
+        for (let i = 0; i < layers.length; i++) {
+          const st = layers[i];
+          const sample = samples[i];
+          if (!sample) continue;
+          if (i === 0 && needsBlur(st)) {
+            ctx.save();
+            ctx.globalAlpha = st.alpha;
+            blurBackground(ctx, sample, st, W, H, bufs);
+            ctx.restore();
+          }
+          drawLayer(ctx, sample, st, W, H, key);
         }
-        drawLayer(ctx, sample, st, W, H, key);
+        if (texts.length) {
+          await loadTextFonts();
+          drawTexts(ctx, active, W, H);
+        }
+        frame = new lib.VideoSample(canvas, { timestamp: t, duration: 1 / fps });
       }
-      if (texts.length) await loadTextFonts();
-      if (texts.length) drawTexts(ctx, texts.filter((x) => x.start <= t + 1e-9 && t < x.end - 1e-9), W, H);
-      await source.add(t, 1 / fps);
+      try {
+        await source.add(frame);
+      } finally {
+        frame.close();
+      }
       progress.tick();
       if (k % 30 === 0) await breathe();
     }

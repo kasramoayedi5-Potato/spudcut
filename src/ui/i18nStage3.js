@@ -70,6 +70,8 @@ export const STAGE3 = `رد کردن|Skip
 این دستگاه نمی‌تونه یکی از ویدیوها رو بخونه (کدک پشتیبانی‌نشده)|This device can't read one of the videos (unsupported codec)
 صدای یکی از فایل‌ها قابل خوندن نیست (کدک پشتیبانی‌نشده)|One file's audio can't be read (unsupported codec)
 این دستگاه AAC نداره؛ صدا با Opus ساخته می‌شه (تو بعضی پخش‌کننده‌های قدیمی ممکنه نباشه)|No AAC on this device; audio will use Opus (some old players may not support it)
+مسیر سریع نشد؛ خروجی از اول با روش قبلی ساخته می‌شه|The fast path failed; exporting again the old way
+⚡ مسیر سریع استفاده شد|⚡ Fast path used
 این دستگاه نمی‌تونه صدا رو فشرده کنه|This device can't encode audio
 این دستگاه با این تنظیمات نمی‌تونه اکسپورت کنه. ۷۲۰ یا فریم‌ریت کمتر رو امتحان کن|This device can't export with these settings. Try 720p or a lower frame rate
 فضای خالی کافی نیست|Not enough free space

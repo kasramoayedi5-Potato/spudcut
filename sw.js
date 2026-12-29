@@ -1,5 +1,5 @@
 // کار بدون اینترنت: اول شبکه (که نسخه‌ی تازه بیاد)، اگه نبود از کش
-const CACHE = 'spudcut-0.5.7';
+const CACHE = 'spudcut-0.5.8';
 const CORE = [
   "img/dog-wait.webp",
   "img/dog-done.webp",
@@ -98,6 +98,7 @@ const CORE = [
   "src/export/target.js",
   "src/export/textRender.js",
   "src/export/videoLoop.js",
+  "src/export/directFrame.js",
   "src/export/worker.js",
   "src/main.js",
   "src/player/keyView.js",

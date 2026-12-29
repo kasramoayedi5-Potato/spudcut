@@ -59,7 +59,19 @@ async function pickAudioCodec(lib, post) {
   throw new UserError('این دستگاه نمی‌تونه صدا رو فشرده کنه');
 }
 
+// اول با مسیر مستقیم؛ اگه این دستگاه باهاش خطا داد، یه بار از اول فقط با تخته
 export async function exportProject(job, post, flags, lib) {
+  const direct = { on: true, used: 0 };
+  try {
+    await runExport(job, post, flags, lib, direct);
+  } catch (err) {
+    if (!direct.used || err instanceof Cancelled || err instanceof UserError) throw err;
+    post({ type: 'note', text: 'مسیر سریع نشد؛ خروجی از اول با روش قبلی ساخته می‌شه' });
+    await runExport(job, post, flags, lib, { on: false, used: 0 });
+  }
+}
+
+async function runExport(job, post, flags, lib, direct) {
   const { width, height, fps, bitrate } = job;
   const total = totalFrames(job.total, fps);
   let inputs = [];
@@ -85,7 +97,7 @@ export async function exportProject(job, post, flags, lib) {
     const canvas = new OffscreenCanvas(width, height);
     const ctx = canvas.getContext('2d', { alpha: false });
     ctx.imageSmoothingQuality = 'high';
-    const videoSource = new lib.CanvasSource(canvas, { codec: 'avc', bitrate, bitrateMode: 'variable', keyFrameInterval: 5 });
+    const videoSource = new lib.VideoSampleSource({ codec: 'avc', bitrate, bitrateMode: 'variable', keyFrameInterval: 5 });
     output.addVideoTrack(videoSource, { frameRate: fps });
     let audioSource = null;
     if (audioCodec) {
@@ -98,17 +110,19 @@ export async function exportProject(job, post, flags, lib) {
     const progress = makeProgress(total, flags, post);
     // تصویر و صدا باید همزمان تغذیه بشن تا فایل مرتب بسته‌بندی بشه
     await Promise.all([
-      runVideo({ lib, job, tracks: new Map([...opened.media].map(([id, m]) => [id, m.video])), canvas, ctx, source: videoSource, fps, progress, total }),
+      runVideo({ lib, job, tracks: new Map([...opened.media].map(([id, m]) => [id, m.video])), canvas, ctx, source: videoSource, fps, progress, total, direct }),
       audioSource ? runAudioMix({ lib, clips: audioClips, tracks, source: audioSource, total: job.total, progress }) : null
     ]);
     progress.check();
     await output.finalize();
     finalized = true;
+    if (direct.used) post({ type: 'note', text: '⚡ مسیر سریع استفاده شد' });
     post({ type: 'done', size: await sizeOf(out.handle) });
   } catch (err) {
     if (!finalized) {
       if (output) await output.cancel().catch(() => {});
-      if (out) await out.remove();
+      const willRetry = direct.used && !(err instanceof Cancelled) && !(err instanceof UserError);
+      if (out && !willRetry) await out.remove();
     }
     throw err;
   } finally {

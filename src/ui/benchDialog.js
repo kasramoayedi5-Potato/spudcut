@@ -24,7 +24,7 @@ async function runBench() {
   saveBench({ fps720: first.fps, fps1080: 0, at1080: true });
   const second = first.fps > 0 ? await encodeOnce(1080) : { fps: 0 };
   if (second.missing) return null;
-  const bench = { fps720: first.fps, fps1080: second.fps, done: true };
+  const bench = { fps720: first.fps, fps1080: second.fps, done: true, steps720: first.steps, steps1080: second.steps };
   saveBench(bench);
   return makePlan(bench);
 }

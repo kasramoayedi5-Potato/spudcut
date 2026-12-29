@@ -19,25 +19,40 @@ async function encode(height) {
   let start = begin; // بعد از گرم شدن انکودر دوباره تنظیم می‌شه
   let skipped = 0;
   let n = 0;
+  // زمان هر مرحله (میلی‌ثانیه): خوندن فریم، کشیدن، انکود
+  const ms = { read: 0, draw: 0, enc: 0 };
   const sink = new lib.VideoSampleSink(track);
   // کلیپ آزمایشی کوتاهه (۳ ثانیه)، پس سه بار تکرارش می‌کنیم
   for (let pass = 0; pass < 3 && performance.now() - begin < 20000; pass++) {
+    let mark = performance.now();
     for await (const sample of sink.samples()) {
+      const t0 = performance.now();
       sample.draw(ctx, 0, 0, width, height);
       sample.close();
+      const t1 = performance.now();
       await source.add(n++ / 30, 1 / 30);
+      {
+        const t2 = performance.now();
+        if (n > 30) { ms.read += t0 - mark; ms.draw += t1 - t0; ms.enc += t2 - t1; }
+        mark = t2;
+      }
       if (n === 30) { skipped = n; start = performance.now(); } // ۳۰ فریم اول حساب نمی‌شه
       if (performance.now() - begin > 20000) break; // دستگاه خیلی کُند: همین‌قدر کافیه
     }
   }
   await output.finalize();
   input.dispose();
-  return (n - skipped) / ((performance.now() - start) / 1000);
+  const count = n - skipped;
+  const per = (v) => Math.round((v / count) * 10) / 10;
+  return {
+    fps: count / ((performance.now() - start) / 1000),
+    steps: { read: per(ms.read), draw: per(ms.draw), enc: per(ms.enc) }
+  };
 }
 
 self.onmessage = async ({ data }) => {
   try {
-    self.postMessage({ fps: await encode(data.height) });
+    self.postMessage(await encode(data.height));
   } catch (e) {
     self.postMessage({ fps: 0, missing: !!e.missing });
   }
